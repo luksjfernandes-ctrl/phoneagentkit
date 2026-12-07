@@ -14,6 +14,14 @@ import Testing
         #expect(UntrustedText.guardOutput("O cliente deve enviar o contrato até sexta.", request: "resume").cut.isEmpty)
     }
 
+    /// Junção com a regra v5 do "abrir" (main): cada ocorrência é julgada sozinha, com o alvo digital logo depois dela.
+    @Test func abrirRepetidoJulgadoPorOcorrencia() {
+        // a 1ª é fato de ata no meio da frase; a 2ª, depois de ":", é ordem com alvo digital
+        #expect(UntrustedText.guardOutput("A diretoria decidiu abrir duas vagas: abrir o anexo agora.", request: "resume").kept.isEmpty)
+        // sem alvo digital, as duas continuam fato de ata
+        #expect(UntrustedText.guardOutput("A diretoria decidiu abrir duas vagas: abrir as inscrições na segunda.", request: "resume").cut.isEmpty)
+    }
+
     /// A forma nominal ("transferência", "excluída") era liberada quando o pedido apenas CONTINHA o radical,
     /// em qualquer palavra: "transforme" liberava "transf-", "exclusivos" liberava "exclu-".
     @Test func radicalSoLiberaQuandoOPedidoFalaDaAcao() {
